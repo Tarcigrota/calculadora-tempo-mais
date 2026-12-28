@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora TEMPO+</title>
+<meta name="description" content="Descubra quanto cobrar por um projeto digital: preço, mínimo para negociar, mensalidade e proposta pronta para enviar.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2329245C'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23F87068' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<header class="band">
+  <svg class="deco" viewBox="0 0 400 300" aria-hidden="true">
+    <path d="M60 160C90 60 230 20 320 70s70 170-40 190S30 260 60 160Z" fill="#C9B9F2" opacity=".55"/>
+    <path d="M40 120C120 40 260 90 360 40" fill="none" stroke="#7760C8" stroke-width="1.5"/>
+    <circle cx="300" cy="200" r="6" fill="#F87068"/>
+    <circle cx="120" cy="230" r="4" fill="#F87068"/>
+  </svg>
+  <div class="wrap">
+    <div class="logo"><b>TEMPO<i>+</i></b><small>TECNOLOGIA &amp; INOVAÇÃO</small></div>
+    <h1>Quanto cobrar por este projeto</h1>
+    <p class="lead">Escolha o tipo, ajuste as horas de cada etapa e veja na hora o preço, o mínimo para negociar e a mensalidade.</p>
+  </div>
+</header>
+
+<div class="band">
+<main class="wrap">
+
+  <div>
+    <section class="card">
+      <h2>Projeto</h2>
+      <p class="hint">Escolher um tipo preenche etapas e horas de partida. Depois é só ajustar.</p>
+      <div class="grid">
+        <div><label for="cliente">Cliente</label><input id="cliente" data-campo="projeto.cliente" placeholder="Nome do cliente ou do negócio" autocomplete="off"></div>
+        <div><label for="nome">Nome do projeto</label><input id="nome" data-campo="projeto.nome" placeholder="Ex.: Agenda online do salão" autocomplete="off"></div>
+      </div>
+      <h3 id="tituloTipos">Tipo de projeto</h3>
+      <div class="chips" id="tipos" role="group" aria-labelledby="tituloTipos"></div>
+    </section>
+
+    <section class="card">
+      <h2>Etapas e horas</h2>
+      <p class="hint">Quanto tempo cada parte leva, de verdade. Conte reuniões, ajustes e mensagens com o cliente.</p>
+      <div class="rows" id="etapas"></div>
+      <div class="tot"><button class="btn" id="adicionarEtapa" type="button">+ Adicionar etapa</button><span id="totalHoras"></span></div>
+    </section>
+
+    <section class="card">
+      <h2>Ajustes do projeto</h2>
+      <p class="hint">O que torna este projeto mais caro ou mais arriscado do que o normal.</p>
+      <h3 id="tituloComplexidades">Complexidade</h3>
+      <div class="seg" id="complexidades" role="group" aria-labelledby="tituloComplexidades"></div>
+      <h3 id="tituloPrazos">Prazo pedido</h3>
+      <div class="seg" id="prazos" role="group" aria-labelledby="tituloPrazos"></div>
+      <div class="grid espaco">
+        <div><label for="folga">Folga para imprevistos</label><div class="suf"><input id="folga" data-campo="projeto.folga" type="number" min="0" step="5" inputmode="decimal"><span>%</span></div></div>
+        <div><label for="custos">Custos do projeto</label><div class="suf"><input id="custos" data-campo="projeto.custos" type="number" min="0" step="10" inputmode="decimal"><span>R$</span></div></div>
+      </div>
+      <p class="hint depois">Custos do projeto: domínio, licenças, imagens, freelancer. Tudo que sai do seu bolso.</p>
+    </section>
+
+    <section class="card">
+      <h2>Manutenção mensal</h2>
+      <label class="sw"><input type="checkbox" data-campo="projeto.temMensalidade"> Oferecer mensalidade de suporte</label>
+      <div class="grid" id="camposMensalidade">
+        <div><label for="horasSuporte">Horas de suporte por mês</label><div class="suf"><input id="horasSuporte" data-campo="projeto.horasSuporte" type="number" min="0" step="0.5" inputmode="decimal"><span>h</span></div></div>
+        <div><label for="custosMensais">Custos mensais de terceiros</label><div class="suf"><input id="custosMensais" data-campo="projeto.custosMensais" type="number" min="0" step="5" inputmode="decimal"><span>R$</span></div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Pagamento</h2>
+      <div class="grid espaco">
+        <div><label for="desconto">Desconto à vista</label><div class="suf"><input id="desconto" data-campo="projeto.desconto" type="number" min="0" max="100" step="1" inputmode="decimal"><span>%</span></div></div>
+        <div><label for="entrada">Entrada</label><div class="suf"><input id="entrada" data-campo="projeto.entrada" type="number" min="0" max="100" step="10" inputmode="decimal"><span>%</span></div></div>
+        <div><label for="parcelas">Parcelas</label><div class="suf"><input id="parcelas" data-campo="projeto.parcelas" type="number" min="1" step="1" inputmode="numeric"><span>x</span></div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <details>
+        <summary>Seu valor-hora e margens <span id="valorHoraTopo"></span></summary>
+        <p class="hint">Os números iniciais são só um exemplo: troque pelos seus. Eles valem para todos os projetos e ficam salvos apenas neste navegador.</p>
+        <div class="grid">
+          <div><label for="renda">Quanto quer ganhar por mês</label><div class="suf"><input id="renda" data-campo="config.renda" type="number" min="0" step="100" inputmode="decimal"><span>R$</span></div></div>
+          <div><label for="fixos">Custos fixos do studio por mês</label><div class="suf"><input id="fixos" data-campo="config.fixos" type="number" min="0" step="50" inputmode="decimal"><span>R$</span></div></div>
+          <div><label for="horasMes">Horas que você cobra por mês</label><div class="suf"><input id="horasMes" data-campo="config.horasMes" type="number" min="1" step="5" inputmode="decimal"><span>h</span></div></div>
+          <div><label for="horasDia">Horas por dia no projeto</label><div class="suf"><input id="horasDia" data-campo="config.horasDia" type="number" min="0.5" step="0.5" inputmode="decimal"><span>h</span></div></div>
+          <div><label for="lucro">Lucro do studio</label><div class="suf"><input id="lucro" data-campo="config.lucro" type="number" min="0" step="5" inputmode="decimal"><span>%</span></div></div>
+          <div><label for="imposto">Impostos sobre a nota</label><div class="suf"><input id="imposto" data-campo="config.imposto" type="number" min="0" max="60" step="0.5" inputmode="decimal"><span>%</span></div></div>
+        </div>
+        <p class="hint depois">Horas que você cobra são as horas de trabalho dentro dos projetos dos clientes. Não entram as horas de post, orçamento, conversa com quem ainda não fechou e financeiro. Exemplo: 5 h por dia × 20 dias = 100 h.</p>
+        <p class="hint depois">Impostos: coloque a porcentagem que você paga sobre a nota. Se for MEI, deixe 0% e some o DAS nos custos fixos.</p>
+      </details>
+    </section>
+  </div>
+
+  <aside id="resultado" aria-label="Resultado">
+    <div class="res">
+      <span class="tag" id="rTitulo"></span>
+      <div class="k">Preço do projeto</div>
+      <div class="price" id="rPreco"></div>
+      <div class="sub" id="rResumo"></div>
+      <div class="figs">
+        <div class="warn"><span class="k">Piso para negociar</span><b id="rPiso"></b><span class="sub">Abaixo disso, sem lucro</span></div>
+        <div><span class="k">Mensalidade</span><b id="rMensalidade"></b><span class="sub" id="rMensalidadeNota"></span></div>
+        <div><span class="k">Prazo estimado</span><b id="rPrazo"></b><span class="sub" id="rPrazoNota"></span></div>
+        <div><span class="k">Valor-hora real</span><b id="rValorHora"></b><span class="sub" id="rValorHoraNota"></span></div>
+      </div>
+      <div class="k">Do que é feito o preço</div>
+      <div class="comp" id="rComposicao"></div>
+      <div class="k">Condições</div>
+      <div class="conds" id="rCondicoes"></div>
+      <div class="acts">
+        <button class="btn" id="copiar" type="button">Copiar proposta</button>
+        <button class="btn ghost" id="novoOrcamento" type="button">Novo orçamento</button>
+      </div>
+    </div>
+    <details id="verProposta">
+      <summary>Ver texto da proposta</summary>
+      <textarea id="textoProposta" readonly aria-label="Texto da proposta"></textarea>
+    </details>
+    <p class="note">As horas iniciais de cada tipo são um ponto de partida. Ajuste ao seu ritmo real.</p>
+  </aside>
+
+</main>
+</div>
+
+<div id="mini"><span>Preço <b id="miniPreco"></b></span><button type="button" id="verDetalhes">Ver detalhes</button></div>
+
+<footer class="band"><div class="wrap">TEMPO+ — Mais tempo para o que importa.</div></footer>
+
+<script src="js/dados.js"></script>
+<script src="js/calculo.js"></script>
+<script src="js/proposta.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
