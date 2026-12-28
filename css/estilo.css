@@ -100,6 +100,7 @@ footer { padding-bottom: 32px; color: var(--mut); font-size: 14px; }
 #mini { display: none; }
 @media (max-width: 920px) {
   .deco { width: 230px; }
+  .deco circle { display: none; }
   main { grid-template-columns: minmax(0, 1fr); }
   aside { position: static; }
   footer { padding-bottom: 96px; }
